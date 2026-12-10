@@ -1,7 +1,7 @@
 # kuden A/B: does the factory model carry the factory skills? (pre-registered 2026-12-10)
 
 Written before the first subject call. `eval/ab.b` runs it; the receipt is
-`eval/RESULT-2026-12-10.md`.
+`eval/AB-2026-12-10.md`.
 
 | Item | Value |
 |---|---|
