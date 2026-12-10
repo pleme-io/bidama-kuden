@@ -667,3 +667,35 @@ test "a bad index is refused naming every problem"
   assert index_problems([]) != []
   assert kyohi::raised(() -> index_of({"kuden" => "9"})) == :bad_index
 end
+
+test "every branch the factory can reach: a missing file, unequal scores, tools, an unreadable reference, a foreign index"
+  i = index_of(json_read(sample_json))
+  assert sample_reader("nowhere/SKILL.md").nil?
+  assert route(i, envelope("C01", "red_gate", "generator_gap", "")) ==
+    [["triage", 20], ["onboard", 10]]
+  blind = disclose(i, envelope("C01", "", "", ""), 4000, (_p) -> nil)
+  assert blind.dropped == [["onboard", :unreadable]]
+  mapped = disclose(
+    i,
+    envelope("C01", "", "", ""),
+    4000,
+    (_p) -> "read it with the grafana MCP"
+  )
+  assert mapped.tools == [["grafana MCP", "the metrics reader"]]
+  c = disclose(i, envelope("", "red_gate", "", ""), 4000, sample_reader)
+  gone = reference(
+    c,
+    i,
+    "triage/references/classes.md",
+    fn(p)
+      if ends_with?(p, "SKILL.md")
+        "x"
+      end
+    end
+  )
+  assert kyohi::kind(refusal_of(gone)) == :unreadable
+  assert reference_paths(
+    c,
+    index_of({"kuden" => "1", "set" => "e", "skills" => []})
+  ) == []
+end
