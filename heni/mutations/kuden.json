@@ -1,0 +1,10 @@
+[
+  {"file": "kuden.b", "find": "def kanji()\n  \"口伝\"", "name": "kuden answers its kanji", "replace": "def kanji()\n  \"\""},
+  {"file": "kuden.b", "find": "  10 * route_hits(s, e) +", "name": "score weighs an exact route at ten", "replace": "  1 * route_hits(s, e) +"},
+  {"file": "kuden.b", "find": "  floor((bytes + 3) / 4)", "name": "tokens round up", "replace": "  floor(bytes / 4)"},
+  {"file": "kuden.b", "find": "      elsif acc[:used] + cost > budget", "name": "a body over the budget is dropped", "replace": "      elsif acc[:used] + cost > budget * 10"},
+  {"file": "kuden.b", "find": "size(filter((d) -> d.tier == 1, loaded)) >= k", "name": "k bounds the bodies", "replace": "size(filter((d) -> d.tier == 1, loaded)) >= k + 5"},
+  {"file": "kuden.b", "find": "  if not member?(path, reference_paths(c, i))", "name": "a reference must belong to a loaded skill", "replace": "  if false"},
+  {"file": "kuden.b", "find": "      if c.used + cost > c.budget", "name": "a reference is charged to the budget", "replace": "      if false"},
+  {"file": "kuden.b", "find": "filter((p) -> p[1] > 0,", "name": "route drops zero scores", "replace": "filter((p) -> p[1] >= 0,"}
+]
