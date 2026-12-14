@@ -16,7 +16,7 @@ one row per call. kuden reads no file itself: the caller passes a reader.
 """
 
 use("junjo", [:sort_with])
-use("kyohi", %i[ok ok? refusal refusal_of refused value why])
+use("kyohi", %i[ok ok? refusal refusal_of refused value])
 use("moji", [:words])
 use("retsu", %i[first is_empty size])
 
@@ -237,7 +237,7 @@ problem `index_problems` finds; skills keep the file's order.
 def index_of(m)
   problems = index_problems(m)
   if not is_empty(problems)
-    raise(:bad_index, join(map(why, problems), "; "))
+    raise(:bad_index, join(map(second, problems), "; "))
   end
   tools = m["tools"] or {}
   index(m["set"] or "", map(skill_of, m["skills"] or []), map_entries(tools))
@@ -631,11 +631,11 @@ test "a reference loads on demand, charged as tier 2, and is refused otherwise"
   assert first(r).used == c.used + 300
   assert retsu::last(first(r).loaded).tier == 2
   assert not ok?(reference(c, i, "onboard/references/none.md", sample_reader))
-  assert kyohi::kind(
+  assert first(
     refusal_of(reference(c, i, "operate/SKILL.md", sample_reader))
   ) == :not_loaded
   small = disclose(i, envelope("", "red_gate", "", ""), 450, sample_reader)
-  assert kyohi::kind(
+  assert first(
     refusal_of(
       reference(small, i, "triage/references/classes.md", sample_reader)
     )
@@ -693,7 +693,7 @@ test "every branch the factory can reach: a missing file, unequal scores, tools,
       end
     end
   )
-  assert kyohi::kind(refusal_of(gone)) == :unreadable
+  assert first(refusal_of(gone)) == :unreadable
   assert reference_paths(
     c,
     index_of({"kuden" => "1", "set" => "e", "skills" => []})

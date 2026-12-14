@@ -17,11 +17,11 @@
         "tatara-rust-ast": "tatara-rust-ast"
       },
       "locked": {
-        "lastModified": 1796888439,
-        "narHash": "sha256-4WdEPSiohKcDLKDMpD3xr+AV4oFVFHNS1rvj81XmVgo=",
+        "lastModified": 1797241402,
+        "narHash": "sha256-4DAGaJSHXUON5RY77CYZLMI/NsYewfzetzW6ElgjoEo=",
         "owner": "pleme-io",
         "repo": "blue",
-        "rev": "eb4c20927045324d4b514a1bdc190668e021f696",
+        "rev": "c70ffe3d8fc869806e7346a3a3c3fd4972739eec",
         "type": "github"
       },
       "original": {
@@ -2899,11 +2899,11 @@
         "tatara-lisp": "tatara-lisp"
       },
       "locked": {
-        "lastModified": 1796253309,
-        "narHash": "sha256-iXp50WREFyTnH35Nb/hJQ8iWwGvTJeCxlFVAiklTLSI=",
+        "lastModified": 1796914747,
+        "narHash": "sha256-VVlX+Ev1S5gV8hDK4dDe2VBwkbDwDjGaS5lwIQoT3zQ=",
         "owner": "pleme-io",
         "repo": "substrate",
-        "rev": "6e5d4901ee5d1bb73925995092ee5728790df7db",
+        "rev": "c9a9d96d347c42e0e33b99584d3c76f22004cd7e",
         "type": "github"
       },
       "original": {
