@@ -3,6 +3,9 @@ use("moji", %i[after_first before_first lines])
 use("retsu", %i[first flat_map])
 use("tesuto", [:level])
 
+@doc """
+entries: The levels this repository's files are held to.
+"""
 def entries()
   [
     level(
@@ -20,12 +23,18 @@ def ledger()
   path_join(path_dirname(here), "test-beside.baseline")
 end
 
+@doc """
+here: The path of this file, read from the trace of a raise.
+"""
 def here()
   raise(:here, "")
 rescue :here as e
   before_first(first(e.trace), ":")
 end
 
+@doc """
+recorded: The ledger of debt as it stands.
+"""
 def recorded()
   read_file(ledger)
 end
@@ -118,6 +127,9 @@ def ledger_at(rev)
   end
 end
 
+@doc """
+main: Prints the policy, or checks that the ledger did not grow against a revision.
+"""
 def main()
   if argv == ["policy"]
     write_stdout(json_stringify(policy))

@@ -12,14 +12,29 @@ use("retsu", %i[first size])
 use("sodan/bedrock", %i[converse credentials env])
 use("sodan/core", %i[refusal? response?])
 
+@doc """
+SUBJECT: The model that is tested.
+"""
 SUBJECT = "global.amazon.ergo-1.0"
 
+@doc """
+JUDGE: The model that judges.
+"""
 JUDGE = "global.anthropic.claude-opus-5-5"
 
+@doc """
+BUDGET: How much text a task may be given.
+"""
 BUDGET = 12000
 
+@doc """
+HEADLESS: What the tested model is told about its place.
+"""
 HEADLESS = "You are the model inside a headless software-factory worker. No human is present in this exchange; you answer once. Be concrete: name the steps, the gates and the exact commands or records the flow uses."
 
+@doc """
+subject_messages: What the tested model reads: arm B also gets the chosen texts.
+"""
 def subject_messages(arm, c, prompt)
   if arm == "B"
     [[:system, join_lines([HEADLESS, "", c.text])], [:user, prompt]]
@@ -28,6 +43,9 @@ def subject_messages(arm, c, prompt)
   end
 end
 
+@doc """
+judge_prompt: What the judge reads. It never learns who wrote the answer.
+"""
 def judge_prompt(prompt, rubric, answer)
   join_lines(
     [
@@ -49,10 +67,16 @@ def judge_prompt(prompt, rubric, answer)
   )
 end
 
+@doc """
+zip_index: Each item with its place.
+"""
 def zip_index(xs)
   map((i) -> [i, xs[i]], range(0, size(xs)))
 end
 
+@doc """
+strip_fence: A text without the code fence around it.
+"""
 def strip_fence(t)
   s = trim(t or "")
   if starts_with?(s, "```")
@@ -63,6 +87,9 @@ def strip_fence(t)
   end
 end
 
+@doc """
+judged: The judge's verdict with its cost, or why there is none.
+"""
 def judged(creds, prompt, rubric, answer)
   r = converse(creds, JUDGE, [[:user, judge_prompt(prompt, rubric, answer)]])
   if response?(r)
@@ -77,6 +104,9 @@ def judged(creds, prompt, rubric, answer)
   end
 end
 
+@doc """
+run_one: One task answered by one arm, and judged.
+"""
 def run_one(creds, idx, set_dir, task, pi, arm)
   e = task["envelope"]
   c = disclose(
@@ -110,6 +140,9 @@ def run_one(creds, idx, set_dir, task, pi, arm)
   end
 end
 
+@doc """
+main: Runs every task in both arms, and writes the results.
+"""
 def main(args)
   set_dir = args[0]
   out = args[1]
